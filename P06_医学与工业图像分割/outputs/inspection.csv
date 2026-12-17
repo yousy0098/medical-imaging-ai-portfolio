@@ -1,0 +1,9 @@
+﻿part,light,present,detected,false_pixels,missed_pixels,iou
+0,0.25,False,False,0,0,1.0
+1,0.25,True,True,0,2,0.9473684210526315
+2,0.05,False,False,0,0,1.0
+3,0.05,True,False,0,38,0.0
+4,0.7,False,True,2909,0,0.0
+5,0.7,True,True,2880,0,0.013022618231665525
+6,0.35,False,False,0,0,1.0
+7,0.35,True,True,0,2,0.9473684210526315
