@@ -12,6 +12,18 @@
         "PYTHONPATH": "${workspaceFolder}"
       },
       "console": "integratedTerminal"
+    },
+    {
+      "name": "调试 P12 nnU-Net 仿真脑肿瘤分割",
+      "type": "debugpy",
+      "request": "launch",
+      "python": "${workspaceFolder}/.venv312/Scripts/python.exe",
+      "program": "${workspaceFolder}/P12_nnUNet仿真脑肿瘤分割/src/segment_mri_tumors.py",
+      "cwd": "${workspaceFolder}/P12_nnUNet仿真脑肿瘤分割",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      },
+      "console": "integratedTerminal"
     }
   ]
 }
