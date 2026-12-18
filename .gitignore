@@ -233,6 +233,9 @@ events.out.tfevents.*
 !P10_*/outputs/registration.png
 
 !P11_*/outputs/angles.csv
+!P12_*/outputs/summary.json
+!P12_*/outputs/cases.csv
+!P12_*/outputs/comparison.png
 
 # ============================================================
 # 14. 日志、性能分析与临时实验

@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "调试 P01 采样实验",
+      "type": "debugpy",
+      "request": "launch",
+      "python": "${workspaceFolder}/.venv312/Scripts/python.exe",
+      "program": "${workspaceFolder}/P01_采样与图像质量/src/compare_mri_sampling_masks.py",
+      "cwd": "${workspaceFolder}/P01_采样与图像质量",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      },
+      "console": "integratedTerminal"
+    }
+  ]
+}

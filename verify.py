@@ -24,7 +24,11 @@ def summary(key, file="summary.json"):
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run Python without optimization flags")
-    for doc in Path(".").glob("**/*.md"):
+    # Check repository documents without walking installed dependencies.
+    docs = list(Path(".").glob("*.md"))
+    for project in projects.values():
+        docs.extend(project.rglob("*.md"))
+    for doc in docs:
         for link in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8-sig")):
             assert (doc.parent / link).exists(), (doc, link)
     for path in Path(".").glob("P*/outputs/*.png"):
@@ -68,4 +72,15 @@ if __name__ == "__main__":
     assert summary("P10")["error"] < 1e-8
     errors = [float(r["nrmse"]) for r in rows("P11", "angles.csv")]
     assert errors[0] > errors[1] > errors[2]
-    print("PASS P01-P11, CG, Markdown links and PNG files")
+    segmentation = rows("P12", "cases.csv")
+    test_ids = set(summary("P12")["splits"]["test"])
+    assert len(segmentation) == 2 * len(test_ids) == 40
+    for method in ("ce", "ce_dice"):
+        cases = [r for r in segmentation if r["method"] == method]
+        assert {int(r["case"]) for r in cases} == test_ids
+        for case in cases:
+            tp, fp, fn = (int(case[k]) for k in ("tp", "fp", "fn"))
+            denom = 2 * tp + fp + fn
+            expected = 2 * tp / denom if denom else 1.0
+            assert np.isclose(float(case["dice"]), expected)
+    print("PASS P01-P12, CG, Markdown links and PNG files")

@@ -1,6 +1,7 @@
 """Compare objects and masks at a fixed budget of 32 phase-encoding lines."""
 
 import numpy as np
+import matplotlib.pyplot as plt
 from PIL import Image, ImageDraw
 
 from experiment_utils import out, table
@@ -25,6 +26,38 @@ def main() -> None:
 
     canvas = Image.new("L", (n, n))
     ImageDraw.Draw(canvas).text((10, 44), "MRI 42", fill=255, font_size=30)
+
+
+    # uniform_line = rows % 4==0
+    # uniform_mask = np.broadcast_to(uniform_line[:, None], (n, n))
+    # plt.figure(figsize=(6, 6))
+    # plt.imshow(uniform_mask, cmap="gray")
+    # plt.title("Uniform mask (every 4th line)")
+    # plt.axis('off')
+    # plt.show()
+
+    # imgs = phantom(5, n)
+    # imgs_k = fft2c(imgs)
+    # imgs_k_mask = imgs_k * uniform_mask
+    # imgs_mask = ifft2c(imgs_k_mask)
+
+    # fig, axes = plt.subplots(1, 4, figsize=(16, 4))
+
+    # panels = [
+    #     ("Phantom image", abs(imgs)),
+    #     ("k-space (log)", np.log1p(abs(imgs_k))),
+    #     ("Masked k-space (log)", np.log1p(abs(imgs_k_mask))),
+    #     ("Reconstructed image", abs(imgs_mask)),
+    # ]
+
+    # for ax, (title, img) in zip(axes, panels):
+    #     ax.imshow(img, cmap="gray")
+    #     ax.set_title(title)
+    #     ax.axis("off")
+
+    # plt.tight_layout()
+    # plt.show()
+
     scores, profiles = [], []
     for label, lines in masks.items():
         assert lines.sum() == 32

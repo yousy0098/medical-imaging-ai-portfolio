@@ -18,6 +18,7 @@ ENTRY_POINTS = {
     "P09": "benchmark_mrs_basis_cache.py",
     "P10": "register_volume_phase_correlation.py",
     "P11": "reconstruct_sparse_view_ct.py",
+    "P12": "segment_mri_tumors.py",
 }
 
 root = Path(__file__).resolve().parent
