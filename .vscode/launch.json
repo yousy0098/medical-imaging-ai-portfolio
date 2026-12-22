@@ -5,7 +5,7 @@
       "name": "调试 P01 采样实验",
       "type": "debugpy",
       "request": "launch",
-      "python": "${workspaceFolder}/.venv312/Scripts/python.exe",
+      "python": "${workspaceFolder}/.venv315/Scripts/python.exe",
       "program": "${workspaceFolder}/P01_采样与图像质量/src/compare_mri_sampling_masks.py",
       "cwd": "${workspaceFolder}/P01_采样与图像质量",
       "env": {
@@ -17,7 +17,7 @@
       "name": "调试 P12 nnU-Net 仿真脑肿瘤分割",
       "type": "debugpy",
       "request": "launch",
-      "python": "${workspaceFolder}/.venv312/Scripts/python.exe",
+      "python": "${workspaceFolder}/.venv315/Scripts/python.exe",
       "program": "${workspaceFolder}/P12_nnUNet仿真脑肿瘤分割/src/segment_mri_tumors.py",
       "cwd": "${workspaceFolder}/P12_nnUNet仿真脑肿瘤分割",
       "env": {

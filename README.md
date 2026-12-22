@@ -2,22 +2,36 @@
 
 从 [P01](P01_采样与图像质量/README.md) 开始，优先把 **P04 多线圈重建** 与 **P09 批量拟合** 做成可展示的作品。每周按 8～10 小时估算。数字是项目编号，学习顺序看下表。P03 按需插入，P08 贯穿整个过程。第 20 周以后按目标岗位选择 P05 → P11 或 P06 → P08。
 
-## 第一次运行
+## 安装环境
 
-在本目录打开 PowerShell，复用已有环境。全套默认使用 CPU 和合成数据，无需下载模型。运行会刷新各项目 outputs 下的同名文件，改参数前先把要保留的结果复制到 reports。
+安装 64 位 Python 3.15.2，然后在仓库根目录打开 PowerShell。已有本仓库的 `.venv315` 时可跳过创建步骤。若 PowerShell 找不到 `py`，可将第一行改为 `& "你的 Python 3.15 安装路径\python.exe" -m venv .venv315`。
 
 ```powershell
-$py = (Resolve-Path ..\000Project\.venv\Scripts\python.exe).Path
-$env:PYTHONUTF8 = "1"
-& $py run.py P01
-& $py run.py P04
-& $py run.py P09
-& $py run.py P12
-& $py run.py all
-& $py verify.py
+py -3.15 -m venv .venv315
+$python = ".\.venv315\Scripts\python.exe"
+& $python --version
+& $python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.16.0
+& $python -m pip install -r requirements.txt
+& $python -m pip check
 ```
 
-最后一行需要全套默认结果。独立环境可用 Python 3.12 和 [依赖清单](requirements.txt)，已验证的是原目录的 CPU 环境。run.py 按编号执行全套，单项目用相同编号替换 P01。
+通过虚拟环境的解释器运行命令，无需激活环境。[依赖清单](requirements.txt) 固定了项目直接依赖的版本。上面的安装命令先获取 PyTorch CPU 版，再安装其余依赖。
+
+## 第一次运行
+
+全套实验使用 CPU 和合成数据，无需下载模型。运行会刷新各项目 `outputs` 下的同名文件。改参数前先把要保留的结果复制到 `reports`。
+
+```powershell
+$python = ".\.venv315\Scripts\python.exe"
+& $python -X utf8 run.py P01
+```
+
+将 `P01` 换成对应编号即可运行其他单项，例如 `P04`、`P09` 或 `P12`。运行全套默认实验并检查输出时，按以下顺序执行。
+
+```powershell
+& $python -X utf8 run.py all
+& $python -X utf8 verify.py
+```
 
 | 建议时间 | 项目与学习卡 | 面试主问题 | 结果 |
 |---|---|---|---|
